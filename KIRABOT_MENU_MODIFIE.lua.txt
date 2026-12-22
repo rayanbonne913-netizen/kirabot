@@ -1,10 +1,10 @@
 local UiSettings = {
-    Width = 630,
-    Height = 420,
-    StartColor = Color3.fromRGB(105, 0, 255),
-    StopColor = Color3.fromRGB(145, 35, 205),
-    ShineTime = 1.1,
-    ShinePause = 2.4,
+    Width = 520,
+    Height = 300,
+    StartColor = Color3.fromRGB(125, 78, 35),
+    StopColor = Color3.fromRGB(92, 48, 28),
+    ShineTime = 1.25,
+    ShinePause = 2.0,
 }
 
 local function showControls(config)
@@ -44,134 +44,127 @@ local function showControls(config)
     end
     updateScale()
 
-    -- Carte principale : centrée et fixe, aucun déplacement tactile/souris.
+    -- Compact centered KiraBot panel: navy body, blue frame and warm gold trim.
     local panel = create('Frame', {
         Name = 'Controls', AnchorPoint = Vector2.new(0.5, 0.5),
         Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(config.Width, config.Height),
-        BackgroundColor3 = Color3.fromRGB(5, 4, 17), BorderSizePixel = 0,
+        BackgroundColor3 = Color3.fromRGB(8, 13, 27), BorderSizePixel = 0,
         Active = false, ClipsDescendants = false, ZIndex = 1,
     }, screen)
-    create('UICorner', { CornerRadius = UDim.new(0, 18) }, panel)
-    create('UIStroke', { Color = Color3.fromRGB(151, 54, 255), Thickness = 2.5, Transparency = 0.02 }, panel)
+    create('UICorner', { CornerRadius = UDim.new(0, 17) }, panel)
+    create('UIStroke', { Color = Color3.fromRGB(224, 173, 83), Thickness = 3, Transparency = 0 }, panel)
     create('UIGradient', { Rotation = 35, Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 8, 34)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(4, 5, 18)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(25, 4, 48)),
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(17, 29, 52)),
+        ColorSequenceKeypoint.new(0.55, Color3.fromRGB(6, 11, 24)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 25, 39)),
     }) }, panel)
 
-    -- Liseré lumineux intérieur.
-    local inner = create('Frame', { Name = 'InnerBorder', Position = UDim2.fromOffset(5, 5),
-        Size = UDim2.new(1, -10, 1, -10), BackgroundTransparency = 1, ZIndex = 2 }, panel)
-    create('UICorner', { CornerRadius = UDim.new(0, 14) }, inner)
-    create('UIStroke', { Color = Color3.fromRGB(93, 34, 190), Thickness = 1, Transparency = 0.28 }, inner)
-
-    local header = create('Frame', {
-        Name = 'Header', Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 0, 78),
-        BackgroundColor3 = Color3.fromRGB(8, 7, 24), BorderSizePixel = 0, ZIndex = 3,
+    local blueFrame = create('Frame', {
+        Name = 'BlueFrame', Position = UDim2.fromOffset(7, 7),
+        Size = UDim2.new(1, -14, 1, -14), BackgroundTransparency = 1, ZIndex = 2,
     }, panel)
-    create('UICorner', { CornerRadius = UDim.new(0, 14) }, header)
-    create('UIGradient', { Rotation = 0, Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(18, 8, 45)),
-        ColorSequenceKeypoint.new(0.55, Color3.fromRGB(7, 8, 26)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(29, 7, 54)),
-    }) }, header)
-    create('Frame', { Position = UDim2.new(0, 0, 1, -2), Size = UDim2.new(1, 0, 0, 2),
-        BackgroundColor3 = Color3.fromRGB(157, 56, 255), BorderSizePixel = 0, ZIndex = 4 }, header)
+    create('UICorner', { CornerRadius = UDim.new(0, 12) }, blueFrame)
+    create('UIStroke', { Color = Color3.fromRGB(48, 117, 190), Thickness = 2, Transparency = 0.08 }, blueFrame)
 
-    create('TextLabel', { Name = 'KLogo', BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(20, 2), Size = UDim2.fromOffset(66, 70),
-        Text = 'K', Font = Enum.Font.GothamBlack, TextSize = 55,
-        TextColor3 = Color3.fromRGB(255, 255, 255), TextStrokeColor3 = Color3.fromRGB(144, 40, 255),
-        TextStrokeTransparency = 0.25, ZIndex = 5 }, header)
-    create('Frame', { Position = UDim2.fromOffset(96, 17), Size = UDim2.new(0, 2, 0, 44),
-        BackgroundColor3 = Color3.fromRGB(151, 62, 255), BorderSizePixel = 0, ZIndex = 5 }, header)
-    create('TextLabel', { Name = 'Title', BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(122, 5), Size = UDim2.new(1, -205, 0, 42),
-        Text = 'KIRABOT', TextXAlignment = Enum.TextXAlignment.Left,
-        Font = Enum.Font.GothamBlack, TextSize = 31,
-        TextColor3 = Color3.fromRGB(250, 246, 255), ZIndex = 5 }, header)
-    create('TextLabel', { Name = 'Subtitle', BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(124, 43), Size = UDim2.new(1, -215, 0, 20),
-        Text = 'AUTONOMOUS CONTROL SYSTEM', TextXAlignment = Enum.TextXAlignment.Left,
-        Font = Enum.Font.GothamMedium, TextSize = 11,
-        TextColor3 = Color3.fromRGB(177, 145, 220), ZIndex = 5 }, header)
+    local closeButton = create('TextButton', {
+        Name = 'Close', Text = '×', Font = Enum.Font.GothamBold, TextSize = 29,
+        TextColor3 = Color3.fromRGB(239, 211, 157), BackgroundColor3 = Color3.fromRGB(17, 27, 43),
+        BorderSizePixel = 0, Position = UDim2.new(1, -43, 0, 13), Size = UDim2.fromOffset(29, 29), ZIndex = 8,
+    }, panel)
+    create('UICorner', { CornerRadius = UDim.new(0, 7) }, closeButton)
+    create('UIStroke', { Color = Color3.fromRGB(62, 126, 190), Thickness = 1.4 }, closeButton)
 
-    local closeButton = create('TextButton', { Name = 'Close', Text = 'X',
-        Font = Enum.Font.GothamBlack, TextSize = 25, TextColor3 = Color3.fromRGB(255,255,255),
-        BackgroundColor3 = Color3.fromRGB(18, 8, 42), BorderSizePixel = 0,
-        Position = UDim2.new(1, -61, 0, 15), Size = UDim2.fromOffset(43, 43), ZIndex = 6,
-    }, header)
-    create('UICorner', { CornerRadius = UDim.new(0, 9) }, closeButton)
-    create('UIStroke', { Color = Color3.fromRGB(174, 76, 255), Thickness = 2 }, closeButton)
+    local title = create('TextLabel', {
+        Name = 'Title', BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(24, 16), Size = UDim2.new(1, -88, 0, 42),
+        Text = 'K Kira bot', TextXAlignment = Enum.TextXAlignment.Left,
+        Font = Enum.Font.GothamBlack, TextSize = 29,
+        TextColor3 = Color3.fromRGB(245, 220, 171), TextStrokeColor3 = Color3.fromRGB(112, 75, 38),
+        TextStrokeTransparency = 0.55, ZIndex = 5,
+    }, panel)
 
-    local body = create('Frame', { Name = 'Body', Position = UDim2.fromOffset(7, 88),
-        Size = UDim2.new(1, -14, 1, -95), BackgroundTransparency = 1, ZIndex = 2 }, panel)
-    local actionArea = create('Frame', { Name = 'ActionArea', Position = UDim2.fromOffset(0, 0),
-        Size = UDim2.new(1, 0, 1, 0), BackgroundColor3 = Color3.fromRGB(5, 5, 20),
-        BorderSizePixel = 0, ZIndex = 3 }, body)
-    create('UICorner', { CornerRadius = UDim.new(0, 12) }, actionArea)
-    create('UIStroke', { Color = Color3.fromRGB(99, 48, 177), Thickness = 1.5, Transparency = 0.12 }, actionArea)
-    create('UIGradient', { Rotation = 90, Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(10, 8, 31)),
-        ColorSequenceKeypoint.new(0.55, Color3.fromRGB(4, 5, 18)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(21, 5, 38)),
-    }) }, actionArea)
+    create('Frame', {
+        Name = 'TitleLine', Position = UDim2.fromOffset(24, 62), Size = UDim2.new(1, -48, 0, 1),
+        BackgroundColor3 = Color3.fromRGB(51, 112, 171), BackgroundTransparency = 0.15,
+        BorderSizePixel = 0, ZIndex = 4,
+    }, panel)
 
-    -- Zone de statut et titre de section.
-    local statusLabel = create('TextLabel', { Name = 'BotStatus',
-        BackgroundTransparency = 1, Position = UDim2.fromOffset(24, 12),
-        Size = UDim2.new(1, -48, 0, 28), Text = '●  SYSTEM READY',
-        Font = Enum.Font.GothamBold, TextSize = 15,
-        TextColor3 = Color3.fromRGB(105, 235, 166),
-        TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5 }, actionArea)
-    create('TextLabel', { Name = 'MainControlLabel', BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(28, 48), Size = UDim2.new(1, -56, 0, 25),
-        Text = 'MAIN CONTROL', TextXAlignment = Enum.TextXAlignment.Left,
-        Font = Enum.Font.GothamBold, TextSize = 13,
-        TextColor3 = Color3.fromRGB(190, 155, 239), ZIndex = 5 }, actionArea)
-    create('Frame', { Name = 'SectionLine', Position = UDim2.fromOffset(28, 76),
-        Size = UDim2.new(1, -56, 0, 1), BackgroundColor3 = Color3.fromRGB(91, 48, 143),
-        BackgroundTransparency = 0.25, BorderSizePixel = 0, ZIndex = 4 }, actionArea)
+    local portraitFrame = create('Frame', {
+        Name = 'PortraitFrame', Position = UDim2.fromOffset(25, 82), Size = UDim2.fromOffset(145, 174),
+        BackgroundColor3 = Color3.fromRGB(13, 24, 40), BorderSizePixel = 0, ZIndex = 4,
+    }, panel)
+    create('UICorner', { CornerRadius = UDim.new(0, 11) }, portraitFrame)
+    create('UIStroke', { Color = Color3.fromRGB(211, 164, 83), Thickness = 2 }, portraitFrame)
 
-    local startStop = create('TextButton', { Name = 'StartStop', Text = '▶   START',
-        Font = Enum.Font.GothamBlack, TextSize = 43, TextColor3 = Color3.fromRGB(255,255,255),
+    local portrait = create('ImageLabel', {
+        Name = 'Portrait', BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(5, 5), Size = UDim2.new(1, -10, 1, -10),
+        Image = '', ScaleType = Enum.ScaleType.Crop, ZIndex = 5,
+    }, portraitFrame)
+    create('UICorner', { CornerRadius = UDim.new(0, 8) }, portrait)
+    task.spawn(function()
+        local ok, content = pcall(function()
+            return Players:GetUserThumbnailAsync(player.UserId, Enum.ThumbnailType.AvatarBust, Enum.ThumbnailSize.Size420x420)
+        end)
+        if ok and portrait.Parent then portrait.Image = content end
+    end)
+
+    create('TextLabel', {
+        Name = 'BotCaption', BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(190, 91), Size = UDim2.new(1, -215, 0, 24),
+        Text = 'AUTONOMOUS CONTROL', TextXAlignment = Enum.TextXAlignment.Left,
+        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Color3.fromRGB(126, 174, 211), ZIndex = 5,
+    }, panel)
+
+    local statusLabel = create('TextLabel', {
+        Name = 'BotStatus', BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(190, 119), Size = UDim2.new(1, -215, 0, 22),
+        Text = '●  SYSTEM READY', TextXAlignment = Enum.TextXAlignment.Left,
+        Font = Enum.Font.GothamMedium, TextSize = 13, TextColor3 = Color3.fromRGB(151, 207, 166), ZIndex = 5,
+    }, panel)
+
+    local startStop = create('TextButton', {
+        Name = 'StartStop', Text = '▶  START',
+        Font = Enum.Font.GothamBlack, TextSize = 29, TextColor3 = Color3.fromRGB(255, 231, 184),
         BackgroundColor3 = config.StartColor, BorderSizePixel = 0,
-        AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.57),
-        Size = UDim2.new(0.76, 0, 0, 100), AutoButtonColor = true, ZIndex = 5,
-    }, actionArea)
-    create('UICorner', { CornerRadius = UDim.new(0, 20) }, startStop)
-    create('UIStroke', { Color = Color3.fromRGB(207, 123, 255), Thickness = 2.5, Transparency = 0.02 }, startStop)
-    create('UIGradient', { Rotation = 0, Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(73, 0, 190)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(132, 0, 255)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(67, 0, 170)),
+        Position = UDim2.fromOffset(190, 157), Size = UDim2.new(1, -225, 0, 75),
+        AutoButtonColor = true, ZIndex = 5,
+    }, panel)
+    create('UICorner', { CornerRadius = UDim.new(0, 12) }, startStop)
+    create('UIStroke', { Color = Color3.fromRGB(230, 185, 107), Thickness = 2 }, startStop)
+    create('UIGradient', { Rotation = 90, Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(157, 111, 58)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(104, 67, 35)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(72, 47, 29)),
     }) }, startStop)
 
-    local shine = create('Frame', { Name = 'Shine', Position = UDim2.fromScale(-0.42, 0),
-        Size = UDim2.fromScale(0.42, 1), BackgroundColor3 = Color3.fromRGB(255,255,255),
-        BackgroundTransparency = 0.78, BorderSizePixel = 0, ZIndex = 6 }, startStop)
-    create('UICorner', { CornerRadius = UDim.new(0, 20) }, shine)
+    local shine = create('Frame', {
+        Name = 'Shine', Position = UDim2.fromScale(-0.45, 0), Size = UDim2.fromScale(0.4, 1),
+        BackgroundColor3 = Color3.fromRGB(255, 242, 210), BackgroundTransparency = 0.82,
+        BorderSizePixel = 0, ZIndex = 6,
+    }, startStop)
+    create('UICorner', { CornerRadius = UDim.new(0, 12) }, shine)
     create('UIGradient', { Rotation = 0, Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.15),
-        NumberSequenceKeypoint.new(1, 1),
+        NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.12), NumberSequenceKeypoint.new(1, 1),
     }) }, shine)
     local sweep = TweenService:Create(shine, TweenInfo.new(config.ShineTime, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
-        { Position = UDim2.fromScale(1.02, 0) })
+        { Position = UDim2.fromScale(1.05, 0) })
 
-    create('TextLabel', { Name = 'MenuFooter', BackgroundTransparency = 1,
-        AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -9),
-        Size = UDim2.new(1, -40, 0, 20), Text = 'SETTINGS  •  NEON EDITION',
-        Font = Enum.Font.GothamMedium, TextSize = 11,
-        TextColor3 = Color3.fromRGB(143, 119, 177), ZIndex = 5 }, actionArea)
+    create('TextLabel', {
+        Name = 'MenuFooter', BackgroundTransparency = 1,
+        Position = UDim2.fromOffset(190, 239), Size = UDim2.new(1, -215, 0, 18),
+        Text = 'KIRABOT  •  READY', TextXAlignment = Enum.TextXAlignment.Center,
+        Font = Enum.Font.GothamMedium, TextSize = 10, TextColor3 = Color3.fromRGB(120, 147, 171), ZIndex = 5,
+    }, panel)
 
-    local openButton = create('TextButton', { Name = 'OpenKiraMenu', Text = 'K',
-        Font = Enum.Font.GothamBlack, TextSize = 26, TextColor3 = Color3.fromRGB(255,255,255),
-        BackgroundColor3 = Color3.fromRGB(15, 7, 34), BorderSizePixel = 0,
-        AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 18, 0.5, 0),
-        Size = UDim2.fromOffset(54, 54), Visible = false, ZIndex = 20,
+    local openButton = create('TextButton', {
+        Name = 'OpenKiraMenu', Text = 'K', Font = Enum.Font.GothamBlack, TextSize = 25,
+        TextColor3 = Color3.fromRGB(245, 220, 171), BackgroundColor3 = Color3.fromRGB(12, 21, 37),
+        BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 18, 0.5, 0),
+        Size = UDim2.fromOffset(52, 52), Visible = false, ZIndex = 20,
     }, screen)
     create('UICorner', { CornerRadius = UDim.new(1, 0) }, openButton)
-    create('UIStroke', { Color = Color3.fromRGB(157, 83, 255), Thickness = 2 }, openButton)
+    create('UIStroke', { Color = Color3.fromRGB(224, 173, 83), Thickness = 2 }, openButton)
 
     local active = true
     local connections = {}
@@ -188,16 +181,16 @@ local function showControls(config)
     local function updateButton()
         if not active then return end
         local running = botIsRunning()
-        startStop.Text = running and '■   STOP' or '▶   START'
+        startStop.Text = running and '■  STOP' or '▶  START'
         startStop.BackgroundColor3 = running and config.StopColor or config.StartColor
         statusLabel.Text = running and '●  SYSTEM ONLINE' or '●  SYSTEM READY'
-        statusLabel.TextColor3 = running and Color3.fromRGB(105, 235, 166) or Color3.fromRGB(177, 157, 208)
+        statusLabel.TextColor3 = running and Color3.fromRGB(151, 207, 166) or Color3.fromRGB(126, 174, 211)
     end
     local function setBotRunning(on)
         local setState = env.TikiBotSetRunning
-        if type(setState) ~= 'function' then warn('[TIKI TIKI] Bot is not ready'); return end
+        if type(setState) ~= 'function' then warn('[KIRABOT] Bot is not ready'); return end
         local ok, result = pcall(setState, on)
-        if not ok or result == false then warn('[TIKI TIKI] Could not change bot state') end
+        if not ok or result == false then warn('[KIRABOT] Could not change bot state') end
         updateButton()
     end
     local function unload(fromDestroy)
@@ -219,7 +212,7 @@ local function showControls(config)
     updateButton()
     task.spawn(function()
         while active and screen.Parent do
-            if panel.Visible then shine.Position = UDim2.fromScale(-0.42, 0); sweep:Play(); task.wait(config.ShineTime + 0.05) end
+            if panel.Visible then shine.Position = UDim2.fromScale(-0.45, 0); sweep:Play(); task.wait(config.ShineTime + 0.05) end
             task.wait(config.ShinePause)
         end
     end)
